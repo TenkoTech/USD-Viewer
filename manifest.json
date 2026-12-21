@@ -1,0 +1,91 @@
+{
+  "id": "tenko.panel.scene",
+  "name": "USD Viewer layouts",
+  "version": "0.3.2",
+  "description": "Choose camera, turntable and mesh shortcuts in USD Viewer. Set the angle of each turn and the elevation of the overhead view.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "panelLayout": {
+      "widget": "tools",
+      "surface": "scene"
+    },
+    "widgets": [
+      {
+        "id": "tools",
+        "label": "USD Viewer layouts",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ]
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "layout",
+          "type": "select",
+          "label": "Layout",
+          "default": "inspect",
+          "options": [
+            {
+              "value": "inspect",
+              "label": "Turntable"
+            },
+            {
+              "value": "cameras",
+              "label": "Camera review"
+            },
+            {
+              "value": "mesh",
+              "label": "Mesh inspection"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "type": "number",
+          "label": "Turn in degrees",
+          "default": 90,
+          "min": 1,
+          "max": 180,
+          "integer": true,
+          "step": 1
+        },
+        {
+          "id": "elevation",
+          "type": "number",
+          "label": "Elevation above the horizon in degrees",
+          "default": 90,
+          "min": 1,
+          "max": 90,
+          "integer": true,
+          "step": 1
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "usd-viewer",
+      "description": "Inspect a USD scene and find camera, turntable and mesh controls in the USD Viewer.",
+      "keywords": [
+        "usd viewer",
+        "usd scene",
+        "usda",
+        "usdc",
+        "usdz",
+        "mesh viewer",
+        "turntable camera"
+      ],
+      "domains": [
+        "documents",
+        "navigation",
+        "vault"
+      ]
+    }
+  }
+}
