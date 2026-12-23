@@ -1,9 +1,26 @@
 {
   "id": "tenko.panel.scene",
   "name": "USD Viewer layouts",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Choose camera, turntable and mesh shortcuts in USD Viewer. Set the angle of each turn and the elevation of the overhead view.",
   "runtime": "wasm",
+  "activation": {
+    "fileExtensions": [
+      ".usd",
+      ".usda",
+      ".usdc",
+      ".usdz"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "document"
+    ],
+    "optional": [
+      "index"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},
